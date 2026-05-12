@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital City Quiz</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body id="app">
+
+  {% if finished %}
+  <!-- FINAL SCORE SCREEN -->
+  <div class="container" style="align-items: center;">
+    <h1>Quiz Complete! </h1>
+    <h2>Your Score: {{ total_score }} / {{ total }}</h2>
+    <a href="{% url 'quiz' %}" class="restart-button">Play Again</a>
+  </div>
+
+  {% else %}
+  <!-- QUESTION SCREEN -->
+  <form class="container" action="{% url 'quiz' %}" method="POST">
+    {% csrf_token %}
+
+    <div class="horizontal-container">
+      <h3>
+        Total Score:
+        <span id="score"> {{ total_score }} </span>
+      </h3>
+    </div>
+
+    <div id="countryName" style="text-align:center;">
+      <img src="{% static 'images/' %}{{ country|lower }}.png" alt="{{ country }} flag" width="80px">
+      <h1>{{ country }}</h1>
+    </div>
+
+    <div class="answer-container">
+      <input type="text" name="answer" id="userInput" placeholder="Enter the capital" autofocus autocomplete="off">
+      <input type="hidden" name="question_index" value="{{ question_index }}">
+      <input type="hidden" name="total_score" value="{{ total_score }}">
+    </div>
+
+    <button type="submit">SUBMIT
+      {% if correct is True %}
+        <span class="checkmark">✔</span>
+      {% elif correct is False %}
+        <span class="cross" id="error">✖</span>
+      {% endif %}
+    </button>
+
+  </form>
+  {% endif %}
+
+</body>
+</html>
